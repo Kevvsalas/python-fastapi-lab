@@ -1,35 +1,32 @@
-import pytest
-
-from lab.models import Team, Match
-
-
 from datetime import date
 
+import pytest
 from pydantic import ValidationError
 
+from lab.models import Match, Team
 
 
 def test_name_team():
-    team = Team(name = "Tigres")
+    team = Team(name="Tigres")
     assert team.name == "Tigres"
 
 
-def test_name_team_without_spaces(): 
-    team = Team(name = "   Tigres    ")
+def test_name_team_without_spaces():
+    team = Team(name="   Tigres    ")
     assert team.name == "Tigres"
 
 
-def test_name_team_missing(): 
+def test_name_team_missing():
     with pytest.raises(ValidationError):
         Team(name=" ")
 
-        
-def test_name_team_field_missing(): 
+
+def test_name_team_field_missing():
     with pytest.raises(ValidationError):
-        Team()
+        Team()  # pyright: ignore[reportCallIssue]  # falta "name" a propósito
 
-def test_match_validate_date(): 
 
+def test_match_validate_date():
     match = Match(
         home_team={"name": "Tigres"},
         away_team={"name": "Rayados"},
@@ -41,7 +38,6 @@ def test_match_validate_date():
     assert date(2026, 12, 13) == match.match_date
 
 
-
 def test_match_correct():
     match = Match(
         home_team={"name": "Tigres"},
@@ -49,12 +45,9 @@ def test_match_correct():
         home_goals=0,
         away_goals=0,
         match_date="2026-12-13",
-    )     
+    )
     assert match.home_goals == 0
     assert match.away_goals == 0
-
-
-
 
 
 def test_match_negative_result():
@@ -68,7 +61,7 @@ def test_match_negative_result():
         )
 
 
-def test_match_samge_team():
+def test_match_same_team():
     with pytest.raises(ValidationError):
         Match(
             home_team={"name": "Tigres"},

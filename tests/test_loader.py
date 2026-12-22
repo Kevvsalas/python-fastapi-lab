@@ -56,18 +56,3 @@ def test_bad_file(tmp_path):
 
     assert e.value.num_match == 2
     assert isinstance(e.value.__cause__, ValidationError)
-
-
-# Crea un archivo de tests para el loader con estos tres casos:
-
-# Archivo bueno (matches.json): revisa que regrese todos los partidos y que sean objetos Match, no diccionarios.
-# Archivo malo (bad_matches.json): revisa que lance tu MatchDataError y que señale el número de partido correcto.
-# Causa original: revisa que tu error conserve el de Pydantic que lo provocó.
-
-# Pista: pytest.raises también te deja guardar el error capturado para inspeccionarlo. Busca "excinfo" en la documentación de pytest. Para la causa, investiga qué atributo llena Python cuando usas raise ... from.
-
-# 3. Commit (5 min)
-
-# En inglés y con prefijo test:.
-
-# Terminaste cuando todo está en verde y, si quitas a propósito la regla de equipos distintos, falla el test de "mismo equipo". Luego regresa la regla.
