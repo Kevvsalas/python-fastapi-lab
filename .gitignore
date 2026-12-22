@@ -9,3 +9,6 @@ __pycache__/
 
 scratch.py
 
+
+# Archivos de bloqueo de LibreOffice
+.~lock.*#
