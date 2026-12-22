@@ -23,3 +23,24 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+# En los tests se le pasan dicts/strings a los modelos y Pydantic los convierte solo
+executionEnvironments = [
+    { root = "tests", reportArgumentType = false },
+    { root = "src" },
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W: estilo, F: errores (nombres sin definir, imports sin usar), I: orden de imports,
+# UP: sintaxis moderna, B: bugs comunes
+select = ["E", "W", "F", "I", "UP", "B"]
+ignore = ["E501"]  # el formatter ya se encarga del largo de las lineas

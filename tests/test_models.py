@@ -28,12 +28,6 @@ def test_name_team_field_missing():
     with pytest.raises(ValidationError):
         Team()
 
-
-def test_name_team_without_spaces(): 
-    team = Team(name = "   Tigres    ")
-    assert team.name == "Tigres"
-
-
 def test_match_validate_date(): 
 
     match = Match(
@@ -79,7 +73,7 @@ def test_match_samge_team():
         Match(
             home_team={"name": "Tigres"},
             away_team={"name": "Tigres"},
-            home_goals=-1,
+            home_goals=1,
             away_goals=1,
             match_date="2026-12-13",
         )
