@@ -12,3 +12,7 @@ scratch.py
 
 # Archivos de bloqueo de LibreOffice
 .~lock.*#
+
+
+# Copias de la base
+dumps/
